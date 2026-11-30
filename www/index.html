@@ -1,1 +1,1769 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-font-size="grande">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B2D7A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="pwaManifestLink" rel="manifest" />
+  <title>MC Telecom Turmalina — Aplicativo do Cliente</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    /**
+     * Tailwind configuration defining MC Telecom Turmalina brand tokens:
+     * - Orange family (#FF6A00 / #FF5500 / #FF7A1A)
+     * - Royal blue family (#0B2D7A / #123B96 / #1849B5)
+     * - Crisp white & soft light-blue (#F4F7FC) surfaces
+     */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              950: '#071B4A',
+              900: '#0B2D7A',
+              800: '#123B96',
+              700: '#1849B5',
+              100: '#E5ECF9',
+              50: '#F4F7FC',
+            },
+            laranja: {
+              700: '#D94B00',
+              600: '#FF5500',
+              500: '#FF6A00',
+              400: '#FF7A1A',
+              100: '#FFEFE3',
+              50: '#FFF8F2',
+            },
+            texto: {
+              principal: '#0D2256',
+              secundario: '#47597B',
+            }
+          },
+          boxShadow: {
+            cartao: '0 8px 22px -8px rgba(11, 45, 122, 0.11), 0 2px 6px -1px rgba(255, 106, 0, 0.06)',
+            cartaoAlto: '0 14px 28px -8px rgba(11, 45, 122, 0.18), 0 6px 14px -4px rgba(255, 106, 0, 0.13)',
+            cta: '0 12px 24px -6px rgba(11, 45, 122, 0.32), 0 6px 14px -4px rgba(255, 106, 0, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Accessible medium-to-large Portuguese typography driven by --font-scale */
+    :root {
+      --font-scale: 1.08;
+      --t-display: calc(1.75rem * var(--font-scale));
+      --t-h1: calc(1.3rem * var(--font-scale));
+      --t-h2: calc(1.08rem * var(--font-scale));
+      --t-card: calc(0.98rem * var(--font-scale));
+      --t-body: calc(0.94rem * var(--font-scale));
+      --t-label: calc(0.84rem * var(--font-scale));
+      --t-badge: calc(0.75rem * var(--font-scale));
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
 
+    html[data-font-size="media"] {
+      --font-scale: 1;
+    }
+    html[data-font-size="grande"] {
+      --font-scale: 1.08;
+    }
+    html[data-font-size="extra"] {
+      --font-scale: 1.16;
+    }
+
+    .tipo-display {
+      font-size: var(--t-display);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+    .tipo-h1 {
+      font-size: var(--t-h1);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .tipo-h2 {
+      font-size: var(--t-h2);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+    .tipo-card {
+      font-size: var(--t-card);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .tipo-corpo {
+      font-size: var(--t-body);
+      line-height: 1.48;
+    }
+    .tipo-rotulo {
+      font-size: var(--t-label);
+      line-height: 1.35;
+    }
+    .tipo-selo {
+      font-size: var(--t-badge);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Full-bleed crisp white + soft light-blue (#F4F7FC) surface */
+    .superficie-app {
+      min-height: 100dvh;
+      width: 100%;
+      background-color: #F4F7FC;
+      background-image:
+        radial-gradient(circle at 15% 22%, rgba(255, 106, 0, 0.08) 0%, transparent 48%),
+        radial-gradient(circle at 88% 48%, rgba(11, 45, 122, 0.08) 0%, transparent 50%),
+        radial-gradient(rgba(11, 45, 122, 0.07) 1px, transparent 1px),
+        linear-gradient(180deg, #FFFFFF 0%, #F4F7FC 68%, #EBF0FA 100%);
+      background-size: 100% 100%, 100% 100%, 18px 18px, 100% 100%;
+    }
+
+    .safe-top-pad {
+      padding-top: calc(0.75rem + var(--safe-top));
+    }
+
+    .safe-bottom-pad {
+      padding-bottom: calc(0.65rem + var(--safe-bottom));
+    }
+
+    .main-bottom-clearance {
+      padding-bottom: calc(6.25rem + var(--safe-bottom));
+    }
+
+    @keyframes entradaTela {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animar-entrada {
+      animation: entradaTela 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulsarSinal {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+    .pulso-sinal {
+      animation: pulsarSinal 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="superficie-app text-texto-principal antialiased">
+
+  <!-- Full-Screen Application Root -->
+  <div id="appRoot" class="w-full min-h-dvh flex flex-col relative">
+
+    <!-- TOP ORANGE HEADER WITH WAVE & HIGH-CONTRAST ROYAL-BLUE GREETING BANNER -->
+    <header class="relative bg-gradient-to-br from-laranja-500 via-laranja-600 to-laranja-400 text-white safe-top-pad pb-11 overflow-hidden">
+      <!-- Subtle Wave Accent -->
+      <svg class="pointer-events-none absolute bottom-0 inset-x-0 w-full h-9" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 22 Q 300 2 620 20 T 1200 12 L 1200 40 L 0 40 Z" fill="#F4F7FC" />
+      </svg>
+
+      <div class="w-full max-w-4xl mx-auto px-4 sm:px-6 relative z-20">
+        <!-- Top Navigation Row: 3-Bar Menu | MC TELECOM Emblem | Notification Bell -->
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <!-- Left 3-Bar Hamburger Button -->
+          <button
+            type="button"
+            onclick="abrirGaveta('menu')"
+            aria-label="Abrir menu e configurações"
+            class="min-w-[46px] min-h-[46px] flex items-center justify-center rounded-2xl bg-royal-950/35 hover:bg-royal-950/50 active:scale-95 transition border border-white/25"
+          >
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <!-- Center MC TELECOM Emblem (Navy M/C Monogram + Orange Digital Wave + TELECOM) -->
+          <button
+            type="button"
+            onclick="navegarPara('inicio')"
+            aria-label="MC Telecom Turmalina — Início"
+            class="flex items-center bg-white/95 hover:bg-white px-3 py-1 rounded-2xl shadow-[0_6px_16px_rgba(7,27,74,0.22)] border border-white transition active:scale-[0.98]"
+          >
+            <svg class="w-36 sm:w-44 h-11 shrink-0" viewBox="0 0 236 74" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="ondaMcGrad" x1="16" y1="35" x2="186" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF7A1A" />
+                  <stop offset="55%" stop-color="#FF6A00" />
+                  <stop offset="100%" stop-color="#FF5500" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M16 50L28 11H42L56 34L70 11H84L96 50H80L75 30L61 52H53L39 30L34 50H16Z"
+                fill="#0B2D7A"
+              />
+              <path
+                d="M154 11H198L191 22H165V41H190L183 52H154C139 52 130 43 130 31.5C130 20 139 11 154 11Z"
+                fill="#0B2D7A"
+              />
+              <path
+                d="M12 41C58 25 122 24 182 34"
+                stroke="#FFFFFF"
+                stroke-width="7.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M12 41C58 25 122 24 182 34L179 42C122 33 60 34 15 44L12 41Z"
+                fill="url(#ondaMcGrad)"
+              />
+              <g fill="#FF6A00">
+                <rect x="185" y="29" width="6.5" height="6.5" rx="0.8" />
+                <rect x="195" y="27" width="6.5" height="6.5" rx="0.8" />
+                <rect x="206" y="24" width="5.5" height="5.5" rx="0.8" />
+                <rect x="191" y="37" width="7" height="7" rx="0.8" />
+                <rect x="202" y="35.5" width="7.5" height="7.5" rx="0.8" />
+                <rect x="214" y="34" width="5.5" height="5.5" rx="0.8" />
+                <rect x="186" y="46.5" width="6" height="6" rx="0.8" />
+                <rect x="197" y="45.5" width="6.5" height="6.5" rx="0.8" />
+              </g>
+              <text
+                x="118"
+                y="68"
+                text-anchor="middle"
+                fill="#0B2D7A"
+                font-family="Inter, sans-serif"
+                font-size="14.5"
+                font-weight="900"
+                letter-spacing="4.2"
+              >
+                TELECOM
+              </text>
+            </svg>
+          </button>
+
+          <!-- Right Notification Bell Button with Badge -->
+          <button
+            type="button"
+            onclick="navegarPara('notificacoes')"
+            aria-label="Notificações"
+            class="relative min-w-[46px] min-h-[46px] flex items-center justify-center rounded-2xl bg-royal-950/35 hover:bg-royal-950/50 active:scale-95 transition border border-white/25"
+          >
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span id="badgeSino" class="absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-royal-900 text-white tipo-selo font-black flex items-center justify-center ring-2 ring-white">
+              3
+            </span>
+          </button>
+        </div>
+
+        <!-- High-Contrast Royal-Blue Greeting Banner ("Olá! Como podemos te ajudar hoje?") -->
+        <div class="rounded-2xl bg-gradient-to-r from-royal-950 via-royal-900 to-royal-700 border border-white/30 px-4 py-3.5 shadow-[0_8px_22px_rgba(7,27,74,0.34)] flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h1 id="bannerTitulo" class="tipo-display font-black text-white">
+              Olá!
+            </h1>
+            <p id="bannerSubtitulo" class="tipo-card font-semibold text-white/95 mt-0.5">
+              Como podemos te ajudar hoje?
+            </p>
+          </div>
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <span class="inline-flex items-center gap-1.5 tipo-selo font-extrabold bg-white/15 text-white px-2.5 py-1 rounded-full border border-white/25">
+              <span class="w-2 h-2 rounded-full bg-laranja-400 pulso-sinal"></span>
+              Turmalina
+            </span>
+            <svg class="w-6 h-6 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <circle cx="12" cy="19.5" r="1.2" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN FULL-BLEED CONTENT WRAPPER -->
+    <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-2 main-bottom-clearance space-y-4 flex-1">
+
+      <!-- Toast Notification Banner -->
+      <div id="toastBanner" role="status" aria-live="polite" class="hidden rounded-2xl bg-white border-l-4 border-laranja-500 p-3.5 shadow-cartao animar-entrada">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-start gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-laranja-100 text-laranja-600 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <div>
+              <p id="toastTitulo" class="tipo-card font-extrabold text-royal-900"></p>
+              <p id="toastDescricao" class="tipo-rotulo text-texto-secundario mt-0.5"></p>
+            </div>
+          </div>
+          <button type="button" onclick="ocultarToast()" aria-label="Fechar aviso" class="p-1.5 rounded-lg text-slate-400 hover:text-texto-principal">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== 1. INÍCIO ==================== -->
+      <section id="tela-inicio" class="tela-secao space-y-4 animar-entrada">
+        <!-- Quick Action Cards Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- 2ª Via da Fatura -->
+          <button
+            type="button"
+            onclick="navegarPara('faturas')"
+            class="group text-left bg-white hover:bg-royal-50/70 active:scale-[0.98] rounded-3xl p-3.5 shadow-cartao hover:shadow-cartaoAlto border border-royal-900/10 hover:border-laranja-500/60 transition-all flex flex-col justify-between min-h-[126px]"
+          >
+            <div class="flex items-center justify-between w-full">
+              <span class="w-11 h-11 rounded-2xl bg-royal-900 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" y1="13" x2="16" y2="13" />
+                  <line x1="8" y1="17" x2="13" y2="17" />
+                </svg>
+              </span>
+              <span class="tipo-selo font-extrabold text-laranja-600 bg-laranja-100 px-2 py-0.5 rounded-full">PIX/Boleto</span>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between gap-1">
+              <span class="tipo-card font-extrabold text-royal-900">2ª Via da Fatura</span>
+              <svg class="w-4 h-4 text-laranja-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </div>
+          </button>
+
+          <!-- Planos -->
+          <button
+            type="button"
+            onclick="navegarPara('planos')"
+            class="group text-left bg-white hover:bg-royal-50/70 active:scale-[0.98] rounded-3xl p-3.5 shadow-cartao hover:shadow-cartaoAlto border border-royal-900/10 hover:border-laranja-500/60 transition-all flex flex-col justify-between min-h-[126px]"
+          >
+            <div class="flex items-center justify-between w-full">
+              <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-laranja-500 to-laranja-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </span>
+              <span class="tipo-selo font-extrabold text-royal-900 bg-royal-100 px-2 py-0.5 rounded-full">Mudar</span>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between gap-1">
+              <span class="tipo-card font-extrabold text-royal-900">Planos</span>
+              <svg class="w-4 h-4 text-laranja-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </div>
+          </button>
+
+          <!-- Teste de Velocidade -->
+          <button
+            type="button"
+            onclick="navegarPara('velocidade')"
+            class="group text-left bg-white hover:bg-royal-50/70 active:scale-[0.98] rounded-3xl p-3.5 shadow-cartao hover:shadow-cartaoAlto border border-royal-900/10 hover:border-laranja-500/60 transition-all flex flex-col justify-between min-h-[122px]"
+          >
+            <div class="w-11 h-11 rounded-2xl bg-royal-900 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 14l4-4" />
+                <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+              </svg>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between gap-1">
+              <span class="tipo-card font-extrabold text-royal-900">Teste de Velocidade</span>
+              <svg class="w-4 h-4 text-laranja-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </div>
+          </button>
+
+          <!-- Suporte -->
+          <button
+            type="button"
+            onclick="navegarPara('suporte')"
+            class="group text-left bg-white hover:bg-royal-50/70 active:scale-[0.98] rounded-3xl p-3.5 shadow-cartao hover:shadow-cartaoAlto border border-royal-900/10 hover:border-laranja-500/60 transition-all flex flex-col justify-between min-h-[122px]"
+          >
+            <div class="w-11 h-11 rounded-2xl bg-royal-900 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              </svg>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between gap-1">
+              <span class="tipo-card font-extrabold text-royal-900">Suporte</span>
+              <svg class="w-4 h-4 text-laranja-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </div>
+          </button>
+
+          <!-- Minha Conta -->
+          <button
+            type="button"
+            onclick="navegarPara('perfil')"
+            class="col-span-2 sm:col-span-4 group text-left bg-white hover:bg-royal-50/70 active:scale-[0.99] rounded-3xl p-3.5 shadow-cartao hover:shadow-cartaoAlto border border-royal-900/10 hover:border-laranja-500/60 transition-all flex items-center justify-between gap-3"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-11 h-11 rounded-2xl bg-royal-900 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <span class="block tipo-card font-extrabold text-royal-900">Minha Conta</span>
+                <span id="inicioPlanoAtivo" class="block tipo-rotulo text-texto-secundario truncate">Plano atual: 400 Mega — R$ 109,90/mês</span>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-laranja-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- WhatsApp Quick Contact CTA -->
+        <button
+          type="button"
+          onclick="abrirWhatsApp('Olá! Gostaria de atendimento da MC Telecom Turmalina.')"
+          class="group w-full rounded-full bg-gradient-to-r from-royal-950 via-royal-900 to-royal-700 text-white px-4 py-3.5 shadow-cta hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-between gap-3 min-h-[62px]"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-full bg-laranja-500 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </span>
+            <span class="h-7 w-[1px] bg-white/25 shrink-0"></span>
+            <span class="tipo-card font-extrabold text-left">Fale Conosco pelo WhatsApp</span>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-white text-royal-900 flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Avisos Importantes & Resolver meu problema -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Avisos Importantes Card -->
+          <div class="bg-white/95 rounded-3xl p-4 shadow-cartao border border-royal-900/10">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-laranja-100 text-laranja-600 flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 4.5a1 1 0 0 0-1.3-.95L6.5 7.2A2 2 0 0 0 5 9.1v3.8a2 2 0 0 0 1.5 1.9l1.2.34.8 4.1a1.5 1.5 0 0 0 2.9.16l.75-2.8 5.5 1.55A1 1 0 0 0 18 17.75V4.5Z" />
+                  </svg>
+                </span>
+                <h2 class="tipo-h2 font-extrabold text-royal-900">Avisos Importantes</h2>
+              </div>
+              <button
+                type="button"
+                onclick="navegarPara('notificacoes')"
+                class="inline-flex items-center gap-0.5 tipo-rotulo font-extrabold text-laranja-600 hover:text-laranja-700"
+              >
+                <span>Ver todos</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="alternarDetalheAviso()"
+              class="w-full text-left rounded-2xl bg-laranja-50 hover:bg-laranja-100/70 border border-laranja-500/25 p-3.5 transition"
+            >
+              <div class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-laranja-500 shrink-0"></span>
+                <p class="tipo-corpo font-semibold text-texto-principal">
+                  Manutenção programada na região amanhã das 00h às 06h.
+                </p>
+              </div>
+              <p id="detalheAvisoExtra" class="hidden tipo-rotulo text-texto-secundario mt-2 pl-5">
+                Serviço preventivo em Turmalina - MG para ampliar estabilidade da rede óptica. Toque em "Ver todos" para gerenciar notificações.
+              </p>
+            </button>
+          </div>
+
+          <!-- Resolver meu problema -->
+          <div class="bg-white/95 rounded-3xl p-4 shadow-cartao border border-royal-900/10">
+            <div class="flex items-center gap-2 mb-0.5">
+              <svg class="w-5 h-5 text-laranja-500 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+              <h2 class="tipo-h2 font-extrabold text-royal-900">Resolver meu problema</h2>
+            </div>
+            <p class="tipo-rotulo font-medium text-texto-secundario mb-3 pl-7">
+              Selecione o que está acontecendo:
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-chip="Sem internet" onclick="acaoChipProblema('Sem internet')" class="chip-diag min-h-[40px] px-3.5 py-2 rounded-full tipo-rotulo font-bold border border-royal-900/15 bg-royal-50 text-royal-900 hover:border-laranja-500 transition active:scale-95">
+                Sem internet
+              </button>
+              <button type="button" data-chip="Internet lenta" onclick="acaoChipProblema('Internet lenta')" class="chip-diag min-h-[40px] px-3.5 py-2 rounded-full tipo-rotulo font-bold border border-royal-900/15 bg-royal-50 text-royal-900 hover:border-laranja-500 transition active:scale-95">
+                Internet lenta
+              </button>
+              <button type="button" data-chip="Preciso da fatura" onclick="acaoChipProblema('Preciso da fatura')" class="chip-diag min-h-[40px] px-3.5 py-2 rounded-full tipo-rotulo font-bold border border-royal-900/15 bg-royal-50 text-royal-900 hover:border-laranja-500 transition active:scale-95">
+                Preciso da fatura
+              </button>
+              <button type="button" data-chip="Mudar de plano" onclick="acaoChipProblema('Mudar de plano')" class="chip-diag min-h-[40px] px-3.5 py-2 rounded-full tipo-rotulo font-bold border border-royal-900/15 bg-royal-50 text-royal-900 hover:border-laranja-500 transition active:scale-95">
+                Mudar de plano
+              </button>
+            </div>
+
+            <div id="painelDiagnostico" class="hidden mt-3.5 rounded-2xl bg-royal-50 border border-royal-900/15 p-3.5 animar-entrada">
+              <div class="flex items-start justify-between gap-2">
+                <h3 id="diagTitulo" class="tipo-card font-extrabold text-royal-900"></h3>
+                <button type="button" onclick="fecharDiagnostico()" aria-label="Fechar orientação" class="p-1 text-slate-500 hover:text-texto-principal">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
+              <p id="diagTexto" class="tipo-corpo text-texto-principal mt-1"></p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button id="diagBotaoPrincipal" type="button" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-white tipo-selo font-extrabold transition">
+                  Continuar
+                </button>
+                <button type="button" onclick="abrirWhatsApp('Olá! Preciso de ajuda técnica da MC Telecom Turmalina.')" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-laranja-50 text-laranja-600 border border-laranja-500/40 tipo-selo font-extrabold transition">
+                  WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. PLANOS ==================== -->
+      <section id="tela-planos" class="tela-secao hidden space-y-4 animar-entrada">
+        <!-- Comparison Table -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-cartao border border-royal-900/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="tipo-h2 font-extrabold text-royal-900">Tabela de Planos</h2>
+              <p class="tipo-rotulo text-texto-secundario">Compare mensalidade e instalação</p>
+            </div>
+            <span id="planoAtualBadge" class="tipo-selo font-extrabold text-white bg-laranja-500 px-3 py-1 rounded-full shrink-0">
+              Atual: 400 Mega
+            </span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-royal-900/12">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-royal-900 text-white tipo-selo font-extrabold">
+                  <th class="py-2.5 px-3">Plano</th>
+                  <th class="py-2.5 px-3">Mensal</th>
+                  <th class="py-2.5 px-3">Instalação</th>
+                </tr>
+              </thead>
+              <tbody id="corpoTabelaPlanos" class="divide-y divide-royal-900/10 tipo-rotulo"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Selectable Plan Cards -->
+        <div id="cardsPlanos" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- ==================== 3. FATURAS ==================== -->
+      <section id="tela-faturas" class="tela-secao hidden space-y-4 animar-entrada">
+        <div class="rounded-3xl bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 text-white p-4 sm:p-5 shadow-cartaoAlto border border-royal-700/60 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+            <div>
+              <h2 class="tipo-h2 font-black text-white">Faturas</h2>
+              <p class="tipo-rotulo text-royal-100">Escolha a forma de pagamento</p>
+            </div>
+            <span id="faturaPlanoTag" class="tipo-selo font-extrabold text-white bg-laranja-500 px-3 py-1 rounded-full">
+              400 Mega
+            </span>
+          </div>
+
+          <div id="listaFaturas" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-texto-principal"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. TESTE DE VELOCIDADE ==================== -->
+      <section id="tela-velocidade" class="tela-secao hidden space-y-4 animar-entrada">
+        <div class="bg-white rounded-3xl p-5 shadow-cartao border border-royal-900/10 text-center space-y-4 max-w-xl mx-auto">
+          <div>
+            <span class="inline-block tipo-selo font-extrabold uppercase text-laranja-600 bg-laranja-100 px-3 py-1 rounded-full">
+              Servidor Turmalina - MG
+            </span>
+            <h2 class="tipo-h1 font-extrabold text-royal-900 mt-2">Teste de Velocidade</h2>
+            <p id="velocidadeStatus" class="tipo-corpo text-texto-secundario mt-0.5">
+              Pronto para medir sua conexão atual
+            </p>
+          </div>
+
+          <!-- Speed Gauge Meter -->
+          <div class="mx-auto w-36 h-36 rounded-full border-8 border-royal-100 bg-royal-50 flex flex-col items-center justify-center relative">
+            <span id="velocidadeNumero" class="tipo-display font-black text-royal-900 tabular-nums">0</span>
+            <span class="tipo-selo font-extrabold uppercase text-laranja-600 mt-0.5">Mbps</span>
+          </div>
+
+          <!-- Download / Upload / Ping / Jitter Metrics -->
+          <div class="grid grid-cols-2 gap-2.5 text-left">
+            <div class="rounded-2xl bg-royal-50 p-3 border border-royal-900/10">
+              <p class="tipo-selo font-bold text-texto-secundario">Download</p>
+              <p id="metricaDownload" class="tipo-card font-black text-royal-900 mt-0.5">-- Mbps</p>
+            </div>
+            <div class="rounded-2xl bg-royal-50 p-3 border border-royal-900/10">
+              <p class="tipo-selo font-bold text-texto-secundario">Upload</p>
+              <p id="metricaUpload" class="tipo-card font-black text-royal-900 mt-0.5">-- Mbps</p>
+            </div>
+            <div class="rounded-2xl bg-laranja-50 p-3 border border-laranja-500/20">
+              <p class="tipo-selo font-bold text-texto-secundario">Ping</p>
+              <p id="metricaPing" class="tipo-card font-black text-laranja-700 mt-0.5">-- ms</p>
+            </div>
+            <div class="rounded-2xl bg-laranja-50 p-3 border border-laranja-500/20">
+              <p class="tipo-selo font-bold text-texto-secundario">Jitter</p>
+              <p id="metricaJitter" class="tipo-card font-black text-laranja-700 mt-0.5">-- ms</p>
+            </div>
+          </div>
+
+          <button
+            id="btnIniciarTeste"
+            type="button"
+            onclick="iniciarTesteVelocidade()"
+            class="w-full min-h-[48px] py-3 px-4 rounded-2xl bg-gradient-to-r from-royal-900 to-laranja-500 text-white tipo-card font-extrabold shadow-cta hover:brightness-105 active:scale-[0.99] transition"
+          >
+            Iniciar Teste
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 5. SUPORTE ==================== -->
+      <section id="tela-suporte" class="tela-secao hidden space-y-4 animar-entrada">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-cartao border border-royal-900/10 space-y-3">
+          <h2 class="tipo-h2 font-extrabold text-royal-900">Suporte e Diagnóstico</h2>
+          <p class="tipo-corpo text-texto-secundario">
+            Passo a passo simples para resolver falhas comuns em casa:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <div class="rounded-2xl bg-royal-50 border border-royal-900/10 p-3">
+              <p class="tipo-card font-extrabold text-royal-900">1. Reinicie o roteador e a ONU</p>
+              <p class="tipo-rotulo text-texto-principal mt-0.5">Retire da tomada por 30 segundos, ligue novamente e aguarde até 2 minutos.</p>
+            </div>
+            <div class="rounded-2xl bg-laranja-50 border border-laranja-500/20 p-3">
+              <p class="tipo-card font-extrabold text-royal-900">2. Confira as luzes do aparelho</p>
+              <p class="tipo-rotulo text-texto-principal mt-0.5">Se a luz PON/LOS piscar em vermelho, o cabo óptico pode precisar de conferência.</p>
+            </div>
+            <div class="rounded-2xl bg-royal-50 border border-royal-900/10 p-3">
+              <p class="tipo-card font-extrabold text-royal-900">3. Fale com a equipe de Turmalina</p>
+              <p class="tipo-rotulo text-texto-principal mt-0.5">Abra atendimento pelo WhatsApp ou telefone local se o sinal não voltar.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <button
+              type="button"
+              onclick="abrirWhatsApp('Olá! Preciso de suporte técnico da MC Telecom Turmalina.')"
+              class="min-h-[46px] py-2.5 px-3 rounded-2xl bg-royal-900 hover:bg-royal-800 text-white tipo-rotulo font-extrabold transition"
+            >
+              WhatsApp Suporte
+            </button>
+            <button
+              type="button"
+              onclick="exibirToast('Central Telefônica', 'Ligue para (38) 3742-1900 • MC Telecom Turmalina.')"
+              class="min-h-[46px] py-2.5 px-3 rounded-2xl bg-laranja-100 hover:bg-laranja-500 hover:text-white text-laranja-700 tipo-rotulo font-extrabold transition"
+            >
+              Ligar (38) 3742-1900
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. PERFIL / MINHA CONTA ==================== -->
+      <section id="tela-perfil" class="tela-secao hidden space-y-4 animar-entrada">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-cartao border border-royal-900/10 space-y-3.5 max-w-2xl mx-auto">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-royal-900 to-laranja-500 text-white tipo-h1 font-black flex items-center justify-center shrink-0">
+              MC
+            </div>
+            <div>
+              <h2 id="perfilNome" class="tipo-h2 font-extrabold text-royal-900">Mariana Ferreira Dias</h2>
+              <p class="tipo-rotulo font-semibold text-texto-secundario">Contrato #40918 • Turmalina - MG</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-r from-royal-950 via-royal-900 to-royal-700 text-white p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="tipo-selo text-royal-100 font-semibold">Plano Ativo</p>
+              <p id="perfilPlanoNome" class="tipo-card font-black mt-0.5">400 Mega — R$ 109,90/mês</p>
+              <p id="perfilInstalacaoInfo" class="tipo-selo text-laranja-400 font-bold mt-0.5">Instalação Grátis</p>
+            </div>
+            <button
+              type="button"
+              onclick="navegarPara('planos')"
+              class="min-h-[38px] px-3 py-1.5 rounded-xl bg-laranja-500 hover:bg-laranja-600 text-white tipo-selo font-extrabold shrink-0 transition"
+            >
+              Alterar plano
+            </button>
+          </div>
+
+          <div class="space-y-2 tipo-corpo">
+            <div class="flex items-center justify-between py-2 border-b border-slate-100">
+              <span class="text-texto-secundario">Vencimento</span>
+              <span class="font-extrabold text-texto-principal">Todo dia 10</span>
+            </div>
+            <div class="py-1.5">
+              <span class="block tipo-rotulo text-texto-secundario">Endereço em Turmalina</span>
+              <span id="perfilEndereco" class="font-bold text-texto-principal">Av. Lauro Machado, 510 — Centro, Turmalina - MG</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="navegarPara('faturas')" class="min-h-[42px] py-2 px-3 rounded-xl bg-royal-50 hover:bg-royal-100 text-royal-900 tipo-rotulo font-extrabold transition">
+              Ver Faturas
+            </button>
+            <button type="button" onclick="abrirGaveta('config')" class="min-h-[42px] py-2 px-3 rounded-xl bg-laranja-50 hover:bg-laranja-100 text-laranja-700 tipo-rotulo font-extrabold transition">
+              Configurações
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. NOTIFICAÇÕES ==================== -->
+      <section id="tela-notificacoes" class="tela-secao hidden space-y-4 animar-entrada">
+        <div class="rounded-3xl bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 text-white p-4 sm:p-5 shadow-cartaoAlto border border-royal-700/60 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+            <div>
+              <h2 class="tipo-h2 font-black text-white">Notificações</h2>
+              <p id="notificacoesResumo" class="tipo-rotulo font-semibold text-royal-100">3 não lidas</p>
+            </div>
+            <button
+              type="button"
+              onclick="marcarTodasNotificacoesLidas()"
+              class="min-h-[38px] px-3 py-1.5 rounded-xl bg-laranja-500 hover:bg-laranja-600 text-white tipo-selo font-extrabold transition"
+            >
+              Marcar todas como lidas
+            </button>
+          </div>
+
+          <div id="listaNotificacoes" class="space-y-2.5 text-texto-principal"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== MENU LATERAL (3 BARRAS) + CONFIGURAÇÕES ==================== -->
+    <div id="sobreposicaoGaveta" onclick="fecharGaveta()" class="hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-[1px]"></div>
+    <aside id="gavetaLateral" aria-label="Menu e Configurações" class="hidden fixed top-0 left-0 bottom-0 z-50 w-[84%] max-w-[340px] bg-gradient-to-b from-royal-950 via-royal-900 to-royal-800 text-white shadow-2xl flex flex-col justify-between overflow-hidden animar-entrada border-r border-white/15 safe-top-pad">
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <!-- Drawer Top -->
+        <div class="p-4 border-b border-white/15">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="tipo-selo font-black tracking-wide text-white leading-none">MC TELECOM</p>
+              <p class="tipo-selo font-extrabold tracking-widest text-laranja-400 uppercase mt-1 leading-none">TURMALINA</p>
+            </div>
+            <button type="button" onclick="fecharGaveta()" aria-label="Fechar menu" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-white/15 hover:bg-white/25 text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Drawer Tabs -->
+          <div class="grid grid-cols-2 gap-1.5 mt-3.5 bg-royal-950/80 p-1 rounded-2xl border border-white/10">
+            <button id="gavetaAbaMenu" type="button" onclick="mudarAbaGaveta('menu')" class="min-h-[38px] py-1.5 px-2 rounded-xl tipo-selo font-extrabold bg-laranja-500 text-white transition">
+              Menu
+            </button>
+            <button id="gavetaAbaConfig" type="button" onclick="mudarAbaGaveta('config')" class="min-h-[38px] py-1.5 px-2 rounded-xl tipo-selo font-extrabold text-white/90 hover:text-white transition">
+              Configurações
+            </button>
+          </div>
+        </div>
+
+        <!-- Drawer Tab: Navigation Links -->
+        <div id="gavetaConteudoMenu" class="p-4 space-y-1.5">
+          <button type="button" onclick="fecharGaveta(); navegarPara('inicio');" class="w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2 rounded-2xl tipo-card font-bold text-white hover:bg-white/12 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-laranja-400"></span>
+            <span>Início</span>
+          </button>
+          <button type="button" onclick="fecharGaveta(); navegarPara('planos');" class="w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2 rounded-2xl tipo-card font-bold text-white hover:bg-white/12 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-laranja-400"></span>
+            <span>Planos</span>
+          </button>
+          <button type="button" onclick="fecharGaveta(); navegarPara('faturas');" class="w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2 rounded-2xl tipo-card font-bold text-white hover:bg-white/12 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-laranja-400"></span>
+            <span>Faturas</span>
+          </button>
+          <button type="button" onclick="fecharGaveta(); navegarPara('velocidade');" class="w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2 rounded-2xl tipo-card font-bold text-white hover:bg-white/12 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-laranja-400"></span>
+            <span>Teste de Velocidade</span>
+          </button>
+          <button type="button" onclick="fecharGaveta(); navegarPara('suporte');" class="w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2 rounded-2xl tipo-card font-bold text-white hover:bg-white/12 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-laranja-400"></span>
+            <span>Suporte</span>
+          </button>
+          <button type="button" onclick="fecharGaveta(); navegarPara('perfil');" class="w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2 rounded-2xl tipo-card font-bold text-white hover:bg-white/12 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-laranja-400"></span>
+            <span>Perfil</span>
+          </button>
+          <button type="button" onclick="mudarAbaGaveta('config')" class="w-full min-h-[44px] flex items-center justify-between px-3.5 py-2 rounded-2xl tipo-card font-extrabold text-white bg-royal-950/70 hover:bg-royal-950 border border-laranja-400/40 transition mt-2">
+            <span>Configurações</span>
+            <span class="tipo-selo font-black text-laranja-400">Abrir</span>
+          </button>
+          <button type="button" onclick="fecharGaveta(); abrirGuiaApk();" class="w-full min-h-[44px] flex items-center justify-between px-3.5 py-2 rounded-2xl tipo-card font-extrabold text-white bg-laranja-500/20 hover:bg-laranja-500/30 border border-laranja-400/50 transition">
+            <span>Instalar / Gerar APK</span>
+            <span class="tipo-selo font-black text-laranja-400">App</span>
+          </button>
+        </div>
+
+        <!-- Drawer Tab: Configurações -->
+        <div id="gavetaConteudoConfig" class="hidden p-4 space-y-4">
+          <div>
+            <p class="tipo-selo font-black uppercase tracking-wider text-royal-100 mb-2">Tamanho da fonte</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-fonte="media" onclick="ajustarTamanhoFonte('media')" class="btn-fonte min-h-[42px] px-2 py-2 rounded-xl tipo-selo font-extrabold border border-white/20 bg-royal-950/60 text-white transition">
+                Média
+              </button>
+              <button type="button" data-fonte="grande" onclick="ajustarTamanhoFonte('grande')" class="btn-fonte min-h-[42px] px-2 py-2 rounded-xl tipo-selo font-extrabold border border-laranja-400 bg-laranja-500 text-white transition">
+                Grande
+              </button>
+              <button type="button" data-fonte="extra" onclick="ajustarTamanhoFonte('extra')" class="btn-fonte min-h-[42px] px-2 py-2 rounded-xl tipo-selo font-extrabold border border-white/20 bg-royal-950/60 text-white transition">
+                Extra Grande
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/15 space-y-2.5">
+            <p class="tipo-selo font-black uppercase tracking-wider text-royal-100">Alertas</p>
+
+            <label class="flex items-center justify-between gap-3 min-h-[42px] cursor-pointer">
+              <span class="tipo-rotulo font-bold text-white">Avisos de manutenção</span>
+              <input id="alertaManutencao" type="checkbox" checked onchange="exibirToast('Avisos de manutenção', this.checked ? 'Ativados.' : 'Desativados.')" class="w-5 h-5 accent-[#FF6A00] rounded" />
+            </label>
+
+            <label class="flex items-center justify-between gap-3 min-h-[42px] cursor-pointer">
+              <span class="tipo-rotulo font-bold text-white">Lembretes de fatura</span>
+              <input id="alertaFatura" type="checkbox" checked onchange="exibirToast('Lembretes de fatura', this.checked ? 'Ativados.' : 'Desativados.')" class="w-5 h-5 accent-[#FF6A00] rounded" />
+            </label>
+          </div>
+
+          <button
+            type="button"
+            onclick="resetarDemonstracao()"
+            class="w-full min-h-[44px] py-2.5 px-3 rounded-2xl border border-white/25 bg-royal-950/75 hover:bg-royal-950 text-white tipo-rotulo font-extrabold transition"
+          >
+            Resetar demonstração
+          </button>
+          <button
+            type="button"
+            onclick="fecharGaveta(); abrirGuiaApk();"
+            class="w-full min-h-[44px] py-2.5 px-3 rounded-2xl bg-laranja-500 hover:bg-laranja-600 text-white tipo-rotulo font-extrabold transition"
+          >
+            Como transformar em APK
+          </button>
+        </div>
+      </div>
+
+      <div class="p-3.5 border-t border-white/15 bg-royal-950/75 safe-bottom-pad">
+        <button
+          type="button"
+          onclick="fecharGaveta(); abrirWhatsApp('Olá! Falo pelo menu do app MC Telecom Turmalina.')"
+          class="w-full min-h-[44px] py-2.5 px-3 rounded-2xl bg-laranja-500 hover:bg-laranja-600 text-white tipo-rotulo font-extrabold transition"
+        >
+          Falar no WhatsApp
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== WHATSAPP MODAL SHEET ==================== -->
+    <div id="modalWhatsApp" onclick="fecharWhatsApp()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center sm:p-4">
+      <div onclick="event.stopPropagation()" class="w-full max-w-lg bg-white rounded-t-[32px] sm:rounded-[32px] p-5 safe-bottom-pad shadow-2xl space-y-3.5 animar-entrada">
+        <div class="w-12 h-1.5 rounded-full bg-slate-200 mx-auto sm:hidden"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="tipo-h2 font-extrabold text-royal-900">WhatsApp MC Telecom</h3>
+            <p class="tipo-rotulo text-texto-secundario">Atendimento em Turmalina - MG</p>
+          </div>
+          <button type="button" onclick="fecharWhatsApp()" aria-label="Fechar modal" class="p-2 rounded-xl text-slate-400 hover:text-texto-principal">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <textarea
+          id="mensagemWhatsApp"
+          rows="3"
+          class="w-full rounded-2xl border border-slate-200 bg-royal-50/50 p-3 tipo-corpo font-medium text-texto-principal focus:outline-none focus:border-laranja-500"
+        ></textarea>
+
+        <button
+          type="button"
+          onclick="enviarWhatsApp()"
+          class="w-full min-h-[48px] py-3 px-4 rounded-2xl bg-gradient-to-r from-royal-900 to-laranja-500 text-white tipo-card font-extrabold shadow-cta transition"
+        >
+          Enviar no WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== APK & PWA INSTALL GUIDE MODAL ==================== -->
+    <div id="modalApk" onclick="fecharGuiaApk()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center sm:p-4">
+      <div onclick="event.stopPropagation()" class="w-full max-w-lg bg-white rounded-t-[32px] sm:rounded-[32px] p-5 safe-bottom-pad shadow-2xl space-y-3.5 animar-entrada">
+        <div class="w-12 h-1.5 rounded-full bg-slate-200 mx-auto sm:hidden"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="tipo-h2 font-extrabold text-royal-900">App / APK MC Telecom</h3>
+            <p class="tipo-rotulo text-texto-secundario">Instalação imediata e empacotamento Android (.APK)</p>
+          </div>
+          <button type="button" onclick="fecharGuiaApk()" aria-label="Fechar guia APK" class="p-2 rounded-xl text-slate-400 hover:text-texto-principal">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-royal-50 border border-royal-900/15 p-3.5 space-y-2 tipo-rotulo text-texto-principal">
+          <p class="font-extrabold text-royal-900">1. Instalar como App agora (Android / iPhone)</p>
+          <p>No navegador hospedado em HTTPS, toque no menu do navegador e em <strong>Adicionar à tela inicial</strong> (ou no botão abaixo se o navegador suportar instalação direta).</p>
+          <p class="font-extrabold text-royal-900 pt-1">2. Gerar arquivo .APK nativo para Android</p>
+          <p>Coloque este arquivo como <code class="font-mono font-bold text-laranja-700">www/index.html</code> em um projeto <strong>Capacitor</strong> ou use <strong>PWABuilder</strong> apontando para a URL publicada para gerar o <code class="font-mono font-bold text-royal-900">.apk</code> / <code class="font-mono font-bold text-royal-900">.aab</code>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button
+            id="btnInstalarAppNativo"
+            type="button"
+            onclick="acionarInstalacaoApp()"
+            class="min-h-[46px] py-2.5 px-4 rounded-2xl bg-gradient-to-r from-royal-900 to-laranja-500 text-white tipo-rotulo font-extrabold shadow-cta transition"
+          >
+            Instalar na Tela Inicial
+          </button>
+          <button
+            type="button"
+            onclick="copiarComandosApk()"
+            class="min-h-[46px] py-2.5 px-4 rounded-2xl bg-royal-50 hover:bg-royal-100 text-royal-900 border border-royal-900/15 tipo-rotulo font-extrabold transition"
+          >
+            Copiar Comandos Capacitor
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PERSISTENT FULL-WIDTH BOTTOM NAVIGATION BAR ==================== -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 z-30 bg-gradient-to-t from-royal-950 via-royal-900 to-royal-800 text-white px-2 pt-2 safe-bottom-pad rounded-t-[24px] shadow-[0_-6px_22px_rgba(7,27,74,0.28)]">
+      <div class="w-full max-w-4xl mx-auto grid grid-cols-5 items-center gap-1">
+        <!-- Início -->
+        <button type="button" data-tab="inicio" onclick="navegarPara('inicio')" class="tab-item min-h-[50px] flex flex-col items-center justify-center rounded-2xl transition">
+          <span class="tab-pill px-3 py-0.5 rounded-full bg-laranja-500 text-white flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3.172 3 10.672V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.328l-9-7.5z" />
+            </svg>
+          </span>
+          <span class="tab-label tipo-selo font-extrabold text-white mt-0.5">Início</span>
+        </button>
+
+        <!-- Planos -->
+        <button type="button" data-tab="planos" onclick="navegarPara('planos')" class="tab-item min-h-[50px] flex flex-col items-center justify-center rounded-2xl transition">
+          <span class="tab-pill px-3 py-0.5 rounded-full text-white/85 hover:text-white flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </span>
+          <span class="tab-label tipo-selo font-semibold text-white/85 mt-0.5">Planos</span>
+        </button>
+
+        <!-- Faturas -->
+        <button type="button" data-tab="faturas" onclick="navegarPara('faturas')" class="tab-item min-h-[50px] flex flex-col items-center justify-center rounded-2xl transition">
+          <span class="tab-pill px-3 py-0.5 rounded-full text-white/85 hover:text-white flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+            </svg>
+          </span>
+          <span class="tab-label tipo-selo font-semibold text-white/85 mt-0.5">Faturas</span>
+        </button>
+
+        <!-- Suporte -->
+        <button type="button" data-tab="suporte" onclick="navegarPara('suporte')" class="tab-item min-h-[50px] flex flex-col items-center justify-center rounded-2xl transition">
+          <span class="tab-pill px-3 py-0.5 rounded-full text-white/85 hover:text-white flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+          </span>
+          <span class="tab-label tipo-selo font-semibold text-white/85 mt-0.5">Suporte</span>
+        </button>
+
+        <!-- Perfil -->
+        <button type="button" data-tab="perfil" onclick="navegarPara('perfil')" class="tab-item min-h-[50px] flex flex-col items-center justify-center rounded-2xl transition">
+          <span class="tab-pill px-3 py-0.5 rounded-full text-white/85 hover:text-white flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </span>
+          <span class="tab-label tipo-selo font-semibold text-white/85 mt-0.5">Perfil</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    /**
+     * Application state for MC Telecom Turmalina full-screen web experience.
+     */
+    let secaoAtiva = 'inicio';
+    let planoSelecionadoId = '400-mega';
+    let intervaloTeste = null;
+
+    const planosDisponiveis = [
+      {
+        id: '100-mega',
+        nome: '100 Mega',
+        mensalidade: 'R$ 79,90/mês',
+        instalacao: 'Instalação R$ 198,00',
+        resumo: 'Ideal para navegação diária, redes sociais e aulas online.'
+      },
+      {
+        id: '250-mega',
+        nome: '250 Mega',
+        mensalidade: 'R$ 89,90/mês',
+        instalacao: 'Instalação R$ 99,00',
+        resumo: 'Excelente para vários celulares, TVs em HD e trabalho remoto.'
+      },
+      {
+        id: '400-mega',
+        nome: '400 Mega',
+        mensalidade: 'R$ 109,90/mês',
+        instalacao: 'Instalação Grátis',
+        resumo: 'Alta velocidade com instalação grátis para streaming 4K e jogos.'
+      },
+      {
+        id: 'rural-20-mega',
+        nome: 'Rural — 20 Mega',
+        mensalidade: 'R$ 79,90/mês',
+        instalacao: 'Instalação R$ 300,00',
+        resumo: 'Conectividade dedicada para sítios, fazendas e áreas rurais.'
+      }
+    ];
+
+    let faturas = [
+      {
+        id: 'fat-atual',
+        referencia: 'Novembro / 2026',
+        vencimento: '10/12/2026',
+        valor: 'R$ 109,90',
+        paga: false,
+        metodo: 'boleto',
+        codigoBarras: '34191.79001 01043.510047 91020.150008 4 94820000010990',
+        pixCopiaCola: '00020126580014BR.GOV.BCB.PIX0136mctelecom.turmalina@pix.br5204000053039865406109.905802BR5919MC TELECOM TURMALINA',
+        parcela: '1x de R$ 109,90 (à vista)'
+      },
+      {
+        id: 'fat-ant',
+        referencia: 'Outubro / 2026',
+        vencimento: '10/10/2026',
+        valor: 'R$ 109,90',
+        paga: true,
+        metodo: 'pix',
+        codigoBarras: '34191.79001 01043.510047 91020.150008 4 94210000010990',
+        pixCopiaCola: '00020126580014BR.GOV.BCB.PIX0136mctelecom.turmalina@pix.br5204000053039865406109.905802BR5919MC TELECOM TURMALINA',
+        parcela: '1x de R$ 109,90 (à vista)'
+      }
+    ];
+
+    let notificacoes = [
+      {
+        id: 'notif-1',
+        titulo: 'Manutenção programada na região',
+        descricao: 'Amanhã das 00h às 06h faremos manutenção preventiva em Turmalina.',
+        horario: 'Há 15 min',
+        lida: false
+      },
+      {
+        id: 'notif-2',
+        titulo: 'Fatura de Novembro disponível',
+        descricao: 'Vencimento em 10/12/2026. Pague por Boleto, Pix, Cartão ou Débito/Lotérica.',
+        horario: 'Há 2 horas',
+        lida: false
+      },
+      {
+        id: 'notif-3',
+        titulo: 'Planos 100, 250, 400 Mega e Rural',
+        descricao: 'Consulte a tabela completa na aba Planos e simule mudança de plano.',
+        horario: 'Ontem',
+        lida: false
+      }
+    ];
+
+    const orientacoesChips = {
+      'Sem internet': {
+        titulo: 'Sem internet — verificação rápida',
+        texto: 'Confira se o roteador e a fibra estão ligados na tomada. Desligue por 30 segundos e ligue novamente.',
+        rotulo: 'Ver Suporte',
+        acao: () => navegarPara('suporte')
+      },
+      'Internet lenta': {
+        titulo: 'Internet lenta — teste agora',
+        texto: 'Feche downloads pesados e execute o Teste de Velocidade para conferir download, upload, ping e jitter.',
+        rotulo: 'Abrir Teste de Velocidade',
+        acao: () => navegarPara('velocidade')
+      },
+      'Preciso da fatura': {
+        titulo: '2ª via e pagamento da fatura',
+        texto: 'Abra Faturas para copiar código de barras ou Pix, simular pagamento ou pagar na lotérica/app do banco.',
+        rotulo: 'Ir para Faturas',
+        acao: () => navegarPara('faturas')
+      },
+      'Mudar de plano': {
+        titulo: 'Comparar e mudar de plano',
+        texto: 'Veja 100 Mega, 250 Mega, 400 Mega (Instalação Grátis) e Rural 20 Mega na aba Planos.',
+        rotulo: 'Abrir Planos',
+        acao: () => navegarPara('planos')
+      }
+    };
+
+    /**
+     * Displays a non-blocking toast message inside the page flow.
+     */
+    function exibirToast(titulo, descricao) {
+      try {
+        document.getElementById('toastTitulo').textContent = titulo;
+        document.getElementById('toastDescricao').textContent = descricao;
+        document.getElementById('toastBanner').classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => ocultarToast(), 4200);
+      } catch (err) {
+        // Safe fallback if DOM node is unavailable
+      }
+    }
+
+    function ocultarToast() {
+      const el = document.getElementById('toastBanner');
+      if (el) el.classList.add('hidden');
+    }
+
+    /**
+     * Switches active screen and updates bottom navigation state and header banner.
+     */
+    function navegarPara(destino) {
+      try {
+        secaoAtiva = destino;
+        document.querySelectorAll('.tela-secao').forEach((sec) => sec.classList.add('hidden'));
+        const alvo = document.getElementById('tela-' + destino);
+        if (alvo) alvo.classList.remove('hidden');
+
+        const cabecalhos = {
+          inicio: { titulo: 'Olá!', subtitulo: 'Como podemos te ajudar hoje?' },
+          planos: { titulo: 'Planos', subtitulo: 'Escolha ou mude seu plano em Turmalina' },
+          faturas: { titulo: 'Faturas', subtitulo: 'Boleto, Pix, Cartão ou Débito/Lotérica' },
+          velocidade: { titulo: 'Velocidade', subtitulo: 'Medição de download, upload, ping e jitter' },
+          suporte: { titulo: 'Suporte', subtitulo: 'Passo a passo simples e atendimento' },
+          perfil: { titulo: 'Minha Conta', subtitulo: 'Seu contrato e plano na MC Telecom' },
+          notificacoes: { titulo: 'Notificações', subtitulo: 'Avisos e atualizações da sua rede' }
+        };
+
+        const info = cabecalhos[destino] || cabecalhos.inicio;
+        document.getElementById('bannerTitulo').textContent = info.titulo;
+        document.getElementById('bannerSubtitulo').textContent = info.subtitulo;
+
+        document.querySelectorAll('.tab-item').forEach((btn) => {
+          const ativa = btn.dataset.tab === destino;
+          const pilula = btn.querySelector('.tab-pill');
+          const rotulo = btn.querySelector('.tab-label');
+          if (ativa) {
+            pilula.className = 'tab-pill px-3 py-0.5 rounded-full bg-laranja-500 text-white flex items-center justify-center transition';
+            rotulo.className = 'tab-label tipo-selo font-extrabold text-white mt-0.5 transition';
+          } else {
+            pilula.className = 'tab-pill px-3 py-0.5 rounded-full text-white/85 hover:text-white flex items-center justify-center transition';
+            rotulo.className = 'tab-label tipo-selo font-semibold text-white/85 mt-0.5 transition';
+          }
+        });
+
+        if (destino === 'planos') renderizarPlanos();
+        if (destino === 'faturas') renderizarFaturas();
+        if (destino === 'perfil') sincronizarPerfilComPlano();
+        if (destino === 'notificacoes') renderizarNotificacoes();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        exibirToast('Aviso', 'Não foi possível alternar a tela.');
+      }
+    }
+
+    /**
+     * Expands extra notice detail on the home screen.
+     */
+    function alternarDetalheAviso() {
+      document.getElementById('detalheAvisoExtra').classList.toggle('hidden');
+    }
+
+    /**
+     * Handles "Resolver meu problema" chip selection.
+     */
+    function acaoChipProblema(nomeChip) {
+      const dica = orientacoesChips[nomeChip];
+      if (!dica) return;
+
+      document.querySelectorAll('.chip-diag').forEach((btn) => {
+        const ativa = btn.dataset.chip === nomeChip;
+        btn.className = ativa
+          ? 'chip-diag min-h-[40px] px-3.5 py-2 rounded-full tipo-rotulo font-extrabold border border-royal-900 bg-royal-900 text-white transition active:scale-95'
+          : 'chip-diag min-h-[40px] px-3.5 py-2 rounded-full tipo-rotulo font-bold border border-royal-900/15 bg-royal-50 text-royal-900 hover:border-laranja-500 transition active:scale-95';
+      });
+
+      document.getElementById('diagTitulo').textContent = dica.titulo;
+      document.getElementById('diagTexto').textContent = dica.texto;
+      const btnAcao = document.getElementById('diagBotaoPrincipal');
+      btnAcao.textContent = dica.rotulo;
+      btnAcao.onclick = dica.acao;
+      document.getElementById('painelDiagnostico').classList.remove('hidden');
+    }
+
+    function fecharDiagnostico() {
+      document.getElementById('painelDiagnostico').classList.add('hidden');
+      document.querySelectorAll('.chip-diag').forEach((btn) => {
+        btn.className = 'chip-diag min-h-[40px] px-3.5 py-2 rounded-full tipo-rotulo font-bold border border-royal-900/15 bg-royal-50 text-royal-900 hover:border-laranja-500 transition active:scale-95';
+      });
+    }
+
+    /**
+     * Renders the plan comparison table and selectable plan cards.
+     */
+    function renderizarPlanos() {
+      const atual = planosDisponiveis.find((p) => p.id === planoSelecionadoId) || planosDisponiveis[2];
+      document.getElementById('planoAtualBadge').textContent = `Atual: ${atual.nome}`;
+
+      const tbody = document.getElementById('corpoTabelaPlanos');
+      tbody.innerHTML = planosDisponiveis.map((plano) => {
+        const selecionado = plano.id === planoSelecionadoId;
+        const destaqueInstalacao = plano.instalacao.includes('Grátis')
+          ? 'text-laranja-600'
+          : 'text-texto-secundario';
+        return `
+          <tr onclick="selecionarPlano('${plano.id}')" class="cursor-pointer transition ${selecionado ? 'bg-laranja-50 font-bold' : 'bg-white hover:bg-royal-50/60'}">
+            <td class="py-2.5 px-3 font-extrabold text-royal-900">${plano.nome}</td>
+            <td class="py-2.5 px-3 font-bold text-texto-principal">${plano.mensalidade}</td>
+            <td class="py-2.5 px-3 font-bold ${destaqueInstalacao}">${plano.instalacao}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const cardsEl = document.getElementById('cardsPlanos');
+      cardsEl.innerHTML = planosDisponiveis.map((plano) => {
+        const selecionado = plano.id === planoSelecionadoId;
+        return `
+          <div
+            onclick="selecionarPlano('${plano.id}')"
+            class="cursor-pointer rounded-3xl p-4 shadow-cartao transition border-2 ${
+              selecionado
+                ? 'bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 text-white border-laranja-500'
+                : 'bg-white text-texto-principal border-royal-900/10 hover:border-laranja-500/50'
+            }"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-block tipo-selo font-extrabold px-2.5 py-0.5 rounded-full ${
+                  selecionado ? 'bg-laranja-500 text-white' : 'bg-royal-100 text-royal-900'
+                }">
+                  ${selecionado ? 'Plano Selecionado' : 'Disponível'}
+                </span>
+                <h3 class="tipo-h2 font-black mt-1.5 ${selecionado ? 'text-white' : 'text-royal-900'}">${plano.nome}</h3>
+              </div>
+              <div class="text-right">
+                <p class="tipo-card font-black ${selecionado ? 'text-laranja-400' : 'text-laranja-600'}">${plano.mensalidade}</p>
+                <p class="tipo-selo font-bold mt-0.5 ${selecionado ? 'text-royal-100' : 'text-texto-secundario'}">${plano.instalacao}</p>
+              </div>
+            </div>
+
+            <p class="tipo-rotulo mt-2 ${selecionado ? 'text-white/90' : 'text-texto-secundario'}">${plano.resumo}</p>
+
+            <div class="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t ${selecionado ? 'border-white/15' : 'border-slate-100'}">
+              <span class="tipo-selo font-bold ${selecionado ? 'text-white/85' : 'text-royal-900'}">
+                ${selecionado ? 'Ativo no seu resumo' : 'Toque para selecionar'}
+              </span>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); solicitarMudancaPlano('${plano.id}')"
+                class="min-h-[38px] px-3.5 py-1.5 rounded-xl tipo-selo font-extrabold transition ${
+                  selecionado
+                    ? 'bg-laranja-500 hover:bg-laranja-600 text-white'
+                    : 'bg-royal-900 hover:bg-royal-800 text-white'
+                }"
+              >
+                Solicitar plano
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Selects a plan and syncs active plan displays across Home and Profile.
+     */
+    function selecionarPlano(id) {
+      const plano = planosDisponiveis.find((p) => p.id === id);
+      if (!plano) return;
+      planoSelecionadoId = plano.id;
+      sincronizarPerfilComPlano();
+      if (secaoAtiva === 'planos') renderizarPlanos();
+      exibirToast('Plano Selecionado', `${plano.nome} (${plano.mensalidade} • ${plano.instalacao}).`);
+    }
+
+    /**
+     * Confirms a plan change simulation and updates current invoice value.
+     */
+    function solicitarMudancaPlano(id) {
+      const plano = planosDisponiveis.find((p) => p.id === id);
+      if (!plano) return;
+      planoSelecionadoId = plano.id;
+      faturas = faturas.map((f, idx) => idx === 0 ? { ...f, valor: plano.mensalidade.replace('/mês', '') } : f);
+      sincronizarPerfilComPlano();
+      renderizarPlanos();
+      exibirToast(
+        'Solicitação de Plano Registrada',
+        `Plano ${plano.nome} • ${plano.mensalidade} • ${plano.instalacao}.`
+      );
+    }
+
+    function sincronizarPerfilComPlano() {
+      const plano = planosDisponiveis.find((p) => p.id === planoSelecionadoId) || planosDisponiveis[2];
+      const inicioEl = document.getElementById('inicioPlanoAtivo');
+      const perfilNomeEl = document.getElementById('perfilPlanoNome');
+      const perfilInstEl = document.getElementById('perfilInstalacaoInfo');
+      const faturaTagEl = document.getElementById('faturaPlanoTag');
+
+      if (inicioEl) inicioEl.textContent = `Plano atual: ${plano.nome} — ${plano.mensalidade}`;
+      if (perfilNomeEl) perfilNomeEl.textContent = `${plano.nome} — ${plano.mensalidade}`;
+      if (perfilInstEl) perfilInstEl.textContent = plano.instalacao;
+      if (faturaTagEl) faturaTagEl.textContent = plano.nome;
+    }
+
+    /**
+     * Renders invoices with multi-method payment controls.
+     */
+    function renderizarFaturas() {
+      const container = document.getElementById('listaFaturas');
+      if (!container) return;
+
+      container.innerHTML = faturas.map((fat) => {
+        const statusBadge = fat.paga
+          ? '<span class="tipo-selo font-extrabold text-royal-900 bg-royal-100 px-2.5 py-1 rounded-full">Pago</span>'
+          : '<span class="tipo-selo font-extrabold text-white bg-laranja-500 px-2.5 py-1 rounded-full">Em aberto</span>';
+
+        const estiloMetodo = (m) => fat.metodo === m
+          ? 'min-h-[38px] px-2.5 py-1.5 rounded-xl tipo-selo font-extrabold bg-royal-900 text-white transition'
+          : 'min-h-[38px] px-2.5 py-1.5 rounded-xl tipo-selo font-bold bg-white text-royal-900 border border-royal-900/15 hover:border-laranja-500 transition';
+
+        let blocoMetodo = '';
+        if (fat.metodo === 'boleto') {
+          blocoMetodo = `
+            <div class="space-y-2">
+              <p class="tipo-rotulo font-bold text-royal-900">Boleto Bancário — Código de barras:</p>
+              <div class="rounded-xl bg-white border border-slate-200 p-2.5 flex items-center justify-between gap-2">
+                <span class="tipo-selo font-mono text-texto-principal break-all">${fat.codigoBarras}</span>
+                <button type="button" onclick="copiarCodigo('${fat.codigoBarras}', 'Código de barras copiado!')" class="tipo-selo font-black text-laranja-600 bg-laranja-100 px-2.5 py-1.5 rounded-lg shrink-0">
+                  Copiar
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (fat.metodo === 'pix') {
+          blocoMetodo = `
+            <div class="space-y-2">
+              <p class="tipo-rotulo font-bold text-royal-900">Pix Copia e Cola + QR:</p>
+              <div class="rounded-xl bg-white border border-slate-200 p-2.5 flex items-center justify-between gap-2">
+                <span class="tipo-selo font-mono text-texto-secundario truncate">${fat.pixCopiaCola}</span>
+                <button type="button" onclick="copiarCodigo('${fat.pixCopiaCola}', 'Código Pix copiado!')" class="tipo-selo font-black text-laranja-600 bg-laranja-100 px-2.5 py-1.5 rounded-lg shrink-0">
+                  Copiar Pix
+                </button>
+              </div>
+              <div class="rounded-xl bg-white border border-dashed border-royal-900/25 p-2.5 flex items-center justify-between">
+                <span class="tipo-rotulo font-semibold text-texto-secundario">QR Code Pix • MC Telecom</span>
+                <span class="tipo-rotulo font-black text-royal-900">${fat.valor}</span>
+              </div>
+            </div>
+          `;
+        } else if (fat.metodo === 'cartao') {
+          blocoMetodo = `
+            <div class="space-y-2">
+              <p class="tipo-rotulo font-bold text-royal-900">Cartão de Crédito:</p>
+              <select onchange="alterarParcelaFatura('${fat.id}', this.value)" class="w-full min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 py-1.5 tipo-rotulo font-bold text-texto-principal">
+                <option value="1x à vista (${fat.valor})" ${fat.parcela.includes('1x') ? 'selected' : ''}>1x à vista (${fat.valor})</option>
+                <option value="2x sem juros" ${fat.parcela.includes('2x') ? 'selected' : ''}>2x sem juros</option>
+                <option value="3x sem juros" ${fat.parcela.includes('3x') ? 'selected' : ''}>3x sem juros</option>
+              </select>
+              <p class="tipo-rotulo text-texto-secundario">Opção escolhida: <strong>${fat.parcela}</strong>.</p>
+            </div>
+          `;
+        } else {
+          blocoMetodo = `
+            <div class="rounded-xl bg-white border border-slate-200 p-2.5">
+              <p class="tipo-rotulo font-extrabold text-royal-900">Débito / Lotérica / App do Banco</p>
+              <p class="tipo-rotulo text-texto-principal mt-0.5">
+                Pague na lotérica ou no aplicativo do seu banco usando a linha digitável ou consulte o débito automático.
+              </p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rounded-2xl bg-royal-50 border border-royal-900/15 p-3.5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="tipo-card font-extrabold text-texto-principal">${fat.referencia}</p>
+                <p class="tipo-rotulo text-texto-secundario">Vencimento: ${fat.vencimento}</p>
+              </div>
+              <div class="text-right">
+                <p class="tipo-card font-black text-royal-900">${fat.valor}</p>
+                <div class="mt-1">${statusBadge}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="definirMetodoFatura('${fat.id}', 'boleto')" class="${estiloMetodo('boleto')}">Boleto Bancário</button>
+              <button type="button" onclick="definirMetodoFatura('${fat.id}', 'pix')" class="${estiloMetodo('pix')}">Pix</button>
+              <button type="button" onclick="definirMetodoFatura('${fat.id}', 'cartao')" class="${estiloMetodo('cartao')}">Cartão de Crédito</button>
+              <button type="button" onclick="definirMetodoFatura('${fat.id}', 'debito')" class="${estiloMetodo('debito')}">Débito / Lotérica</button>
+            </div>
+
+            <div class="pt-2 border-t border-royal-900/10">
+              ${blocoMetodo}
+            </div>
+
+            ${!fat.paga ? `
+              <button
+                type="button"
+                onclick="simularPagamentoFatura('${fat.id}')"
+                class="w-full min-h-[42px] py-2 px-3 rounded-xl bg-laranja-500 hover:bg-laranja-600 text-white tipo-selo font-extrabold transition"
+              >
+                Simular pagamento (${fat.metodo.toUpperCase()})
+              </button>
+            ` : `
+              <p class="tipo-rotulo font-bold text-royal-900 bg-royal-100 rounded-xl px-3 py-2">
+                Fatura de ${fat.referencia} paga.
+              </p>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function definirMetodoFatura(id, metodo) {
+      faturas = faturas.map((f) => f.id === id ? { ...f, metodo } : f);
+      renderizarFaturas();
+    }
+
+    function alterarParcelaFatura(id, parcela) {
+      faturas = faturas.map((f) => f.id === id ? { ...f, parcela } : f);
+    }
+
+    function simularPagamentoFatura(id) {
+      faturas = faturas.map((f) => f.id === id ? { ...f, paga: true } : f);
+      renderizarFaturas();
+      exibirToast('Pagamento Confirmado', 'Status atualizado para Pago nesta demonstração.');
+    }
+
+    /**
+     * Copies text to clipboard using modern Clipboard API with execCommand fallback.
+     */
+    function copiarCodigo(valor, mensagem) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(valor)
+          .then(() => exibirToast('Copiado', mensagem))
+          .catch(() => copiarFallback(valor, mensagem));
+      } else {
+        copiarFallback(valor, mensagem);
+      }
+    }
+
+    function copiarFallback(valor, mensagem) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = valor;
+        el.setAttribute('readonly', '');
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        exibirToast('Copiado', mensagem);
+      } catch (err) {
+        exibirToast('Código Pronto', mensagem);
+      }
+    }
+
+    /**
+     * Runs an animated speed test measuring Download, Upload, Ping, and Jitter.
+     */
+    function iniciarTesteVelocidade() {
+      const btn = document.getElementById('btnIniciarTeste');
+      const numEl = document.getElementById('velocidadeNumero');
+      const statusEl = document.getElementById('velocidadeStatus');
+      const downEl = document.getElementById('metricaDownload');
+      const upEl = document.getElementById('metricaUpload');
+      const pingEl = document.getElementById('metricaPing');
+      const jitterEl = document.getElementById('metricaJitter');
+
+      if (intervaloTeste) clearInterval(intervaloTeste);
+      btn.disabled = true;
+      btn.textContent = 'Medindo...';
+      statusEl.textContent = 'Testando latência e taxa de transferência...';
+      pingEl.textContent = '6 ms';
+      jitterEl.textContent = '2 ms';
+
+      let etapa = 0;
+      const alvoDownload = 394;
+      const alvoUpload = 198;
+
+      intervaloTeste = setInterval(() => {
+        etapa += 1;
+        const frac = Math.min(etapa / 16, 1);
+        const variacao = Math.round(Math.sin(etapa * 1.4) * 18 * (1 - frac * 0.5));
+        numEl.textContent = String(Math.max(15, Math.round(frac * alvoDownload + variacao)));
+
+        if (etapa >= 16) {
+          clearInterval(intervaloTeste);
+          numEl.textContent = String(alvoDownload);
+          downEl.textContent = `${alvoDownload} Mbps`;
+          upEl.textContent = `${alvoUpload} Mbps`;
+          pingEl.textContent = '6 ms';
+          jitterEl.textContent = '2 ms';
+          statusEl.textContent = 'Medição concluída com estabilidade.';
+          btn.disabled = false;
+          btn.textContent = 'Iniciar Teste';
+          exibirToast('Teste Concluído', `Download ${alvoDownload} Mbps • Upload ${alvoUpload} Mbps.`);
+        }
+      }, 95);
+    }
+
+    /**
+     * Updates notification badge and renders royal-blue notifications list.
+     */
+    function atualizarBadgeNotificacoes() {
+      const naoLidas = notificacoes.filter((n) => !n.lida).length;
+      const badge = document.getElementById('badgeSino');
+      const resumo = document.getElementById('notificacoesResumo');
+      if (badge) {
+        badge.textContent = String(naoLidas);
+        badge.classList.toggle('hidden', naoLidas === 0);
+      }
+      if (resumo) {
+        resumo.textContent = naoLidas === 0
+          ? 'Todas as notificações foram lidas'
+          : `${naoLidas} ${naoLidas === 1 ? 'não lida' : 'não lidas'}`;
+      }
+    }
+
+    function renderizarNotificacoes() {
+      const lista = document.getElementById('listaNotificacoes');
+      if (!lista) return;
+
+      lista.innerHTML = notificacoes.map((n) => `
+        <div onclick="marcarNotificacaoLida('${n.id}')" class="cursor-pointer rounded-2xl p-3.5 border transition ${
+          !n.lida ? 'bg-royal-50 border-laranja-400 shadow-2xs' : 'bg-white/95 border-royal-100 opacity-90'
+        }">
+          <div class="flex items-center justify-between gap-2">
+            <span class="tipo-card font-extrabold text-royal-900">${n.titulo}</span>
+            <span class="tipo-selo font-semibold text-texto-secundario shrink-0">${n.horario}</span>
+          </div>
+          <p class="tipo-rotulo text-texto-principal mt-1">${n.descricao}</p>
+          <p class="tipo-selo font-extrabold text-laranja-600 mt-1.5">
+            ${!n.lida ? 'Toque para marcar como lida' : 'Lida'}
+          </p>
+        </div>
+      `).join('');
+
+      atualizarBadgeNotificacoes();
+    }
+
+    function marcarNotificacaoLida(id) {
+      notificacoes = notificacoes.map((n) => n.id === id ? { ...n, lida: true } : n);
+      renderizarNotificacoes();
+    }
+
+    function marcarTodasNotificacoesLidas() {
+      notificacoes = notificacoes.map((n) => ({ ...n, lida: true }));
+      renderizarNotificacoes();
+      exibirToast('Notificações Lidas', 'Todas as notificações foram marcadas como lidas.');
+    }
+
+    /**
+     * Drawer & Configurações helpers.
+     */
+    function abrirGaveta(aba = 'menu') {
+      document.getElementById('sobreposicaoGaveta').classList.remove('hidden');
+      document.getElementById('gavetaLateral').classList.remove('hidden');
+      mudarAbaGaveta(aba);
+    }
+
+    function fecharGaveta() {
+      document.getElementById('sobreposicaoGaveta').classList.add('hidden');
+      document.getElementById('gavetaLateral').classList.add('hidden');
+    }
+
+    function mudarAbaGaveta(aba) {
+      const ehConfig = aba === 'config';
+      document.getElementById('gavetaConteudoMenu').classList.toggle('hidden', ehConfig);
+      document.getElementById('gavetaConteudoConfig').classList.toggle('hidden', !ehConfig);
+
+      document.getElementById('gavetaAbaMenu').className = !ehConfig
+        ? 'min-h-[38px] py-1.5 px-2 rounded-xl tipo-selo font-extrabold bg-laranja-500 text-white transition'
+        : 'min-h-[38px] py-1.5 px-2 rounded-xl tipo-selo font-extrabold text-white/90 hover:text-white transition';
+
+      document.getElementById('gavetaAbaConfig').className = ehConfig
+        ? 'min-h-[38px] py-1.5 px-2 rounded-xl tipo-selo font-extrabold bg-laranja-500 text-white transition'
+        : 'min-h-[38px] py-1.5 px-2 rounded-xl tipo-selo font-extrabold text-white/90 hover:text-white transition';
+    }
+
+    function ajustarTamanhoFonte(tamanho) {
+      document.documentElement.setAttribute('data-font-size', tamanho);
+      document.querySelectorAll('.btn-fonte').forEach((btn) => {
+        const ativa = btn.dataset.fonte === tamanho;
+        btn.className = ativa
+          ? 'btn-fonte min-h-[42px] px-2 py-2 rounded-xl tipo-selo font-extrabold border border-laranja-400 bg-laranja-500 text-white transition'
+          : 'btn-fonte min-h-[42px] px-2 py-2 rounded-xl tipo-selo font-extrabold border border-white/20 bg-royal-950/60 text-white transition';
+      });
+      const rotulos = { media: 'Média', grande: 'Grande', extra: 'Extra Grande' };
+      exibirToast('Tamanho da Fonte', `Fonte ajustada para ${rotulos[tamanho] || 'Grande'}.`);
+    }
+
+    function resetarDemonstracao() {
+      planoSelecionadoId = '400-mega';
+      ajustarTamanhoFonte('grande');
+      document.getElementById('alertaManutencao').checked = true;
+      document.getElementById('alertaFatura').checked = true;
+      notificacoes = notificacoes.map((n) => ({ ...n, lida: false }));
+      faturas = faturas.map((f, idx) => ({ ...f, paga: idx !== 0, metodo: 'boleto', valor: 'R$ 109,90' }));
+      sincronizarPerfilComPlano();
+      atualizarBadgeNotificacoes();
+      fecharGaveta();
+      navegarPara('inicio');
+      exibirToast('Demonstração Resetada', 'Estados iniciais restaurados.');
+    }
+
+    /**
+     * WhatsApp modal sheet handlers.
+     */
+    function abrirWhatsApp(textoInicial) {
+      document.getElementById('mensagemWhatsApp').value = textoInicial;
+      document.getElementById('modalWhatsApp').classList.remove('hidden');
+    }
+
+    function fecharWhatsApp() {
+      document.getElementById('modalWhatsApp').classList.add('hidden');
+    }
+
+    function enviarWhatsApp() {
+      const msg = document.getElementById('mensagemWhatsApp').value.trim();
+      fecharWhatsApp();
+      const resumo = msg
+        ? `"${msg.length > 52 ? msg.slice(0, 52) + '...' : msg}"`
+        : 'Atendimento MC Telecom selecionado.';
+      exibirToast('WhatsApp Preparado', resumo);
+    }
+
+    /**
+     * PWA manifest, install prompt, and APK packaging helpers.
+     */
+    let eventoInstalacaoAdiado = null;
+
+    function configurarManifestoPwa() {
+      try {
+        const manifestObj = {
+          name: 'MC Telecom Turmalina',
+          short_name: 'MC Telecom',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#F4F7FC',
+          theme_color: '#0B2D7A',
+          lang: 'pt-BR',
+          description: 'Aplicativo do cliente MC Telecom Turmalina — 2ª via, planos, velocidade e suporte.'
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const link = document.getElementById('pwaManifestLink');
+        if (link) link.href = URL.createObjectURL(blob);
+      } catch (err) {
+        // Fallback if Blob manifest is blocked by sandbox
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      eventoInstalacaoAdiado = e;
+    });
+
+    function abrirGuiaApk() {
+      document.getElementById('modalApk').classList.remove('hidden');
+    }
+
+    function fecharGuiaApk() {
+      document.getElementById('modalApk').classList.add('hidden');
+    }
+
+    function acionarInstalacaoApp() {
+      fecharGuiaApk();
+      if (eventoInstalacaoAdiado && typeof eventoInstalacaoAdiado.prompt === 'function') {
+        eventoInstalacaoAdiado.prompt();
+        eventoInstalacaoAdiado.userChoice
+          .then((escolha) => {
+            if (escolha.outcome === 'accepted') {
+              exibirToast('App Instalado', 'MC Telecom Turmalina adicionado à tela inicial.');
+            } else {
+              exibirToast('Instalação Cancelada', 'Você pode instalar a qualquer momento pelo menu.');
+            }
+            eventoInstalacaoAdiado = null;
+          })
+          .catch(() => {});
+      } else {
+        exibirToast(
+          'Instalar na Tela Inicial',
+          'Abra a página publicada em HTTPS e use "Adicionar à tela inicial" no Chrome/Safari ou gere o .APK via Capacitor.'
+        );
+      }
+    }
+
+    function copiarComandosApk() {
+      const comandos = 'npm init -y && npm install @capacitor/core @capacitor/cli @capacitor/android && npx cap init "MC Telecom Turmalina" "br.com.mctelecom.turmalina" --web-dir=www && npx cap add android && npx cap open android';
+      copiarCodigo(comandos, 'Comandos do Capacitor copiados para gerar o APK!');
+    }
+
+    // Initialize state on load
+    configurarManifestoPwa();
+    sincronizarPerfilComPlano();
+    atualizarBadgeNotificacoes();
+    renderizarPlanos();
+    renderizarFaturas();
+  </script>
+</body>
+</html>
