@@ -1,6 +1,6 @@
 {
-  "appId": "br.com.mctelecom.turmalina",
-  "appName": "MC Telecom Turmalina",
+  "appId": "br.com.mctelecom.app",
+  "appName": "MC Telecom",
   "webDir": "www",
-  "backgroundColor": "#F4F7FC"
+  "android": { "allowMixedContent": false }
 }
